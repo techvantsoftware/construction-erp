@@ -1,0 +1,38 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+key.properties
+google-services.json
+GoogleService-Info.plist
+
+# Node / Web
+node_modules/
+dist/
+build/
+coverage/
+*.log
+
+# Backend Uploads & Backups
+backend/uploads/
+uploads/
+backups/
+
+# Flutter / Dart / Android / iOS
+mobile/.dart_tool/
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
+mobile/.packages
+mobile/build/
+mobile/android/.gradle/
+mobile/android/local.properties
+mobile/ios/Pods/
+mobile/ios/.symlinks/
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
