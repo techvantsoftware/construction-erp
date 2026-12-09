@@ -134,25 +134,30 @@
 - `GET /finance/cash-flow` — Projected monthly receipts vs payments.
 - `GET /finance/reports/export?report=...&format=xlsx|pdf` — All 8 finance reports.
 
-### 2.13 Labour, Quality Control & Subcontractors
+### 2.13 Labour, QC, Subcontractors, MB, Work Orders, Expenses & HR
 - `GET / POST / PUT /labour/employees` — Employee master.
 - `GET / POST /labour/attendance` — Bulk daily attendance (`Present`, `Half Day`, `Absent`, `Overtime`).
 - `GET /labour/reports` — 6 MIS reports + site-wise attendance summary.
 - `GET / POST /qc/inspections`, `/qc/tests`, `/qc/ncr` — QC workflow, test reports, NCR tracking.
 - `GET / POST /subcontractors`, `/subcontractors/allocations`, `/subcontractors/bills` — Subcontractor master, work allocation & billing.
+- `GET / POST /mb` & `POST /mb/:id/decision` — Measurement Book (L×B×D computation) & approval.
+- `GET / POST /work-orders` & `POST /work-orders/:id/decision` — Work Order management & approval.
+- `GET / POST /expenses` & `POST /vouchers` — Project/Site expenses & payment/receipt vouchers.
+- `GET /hr/overview`, `POST /hr/punch`, `POST /hr/leaves`, `POST /hr/leaves/:id/decision` — Departments, Punch In/Out, Leave workflow & Holidays.
+- `POST /auth/change-password` — Authenticated password update.
 
 ### 2.14 Documents, Reports, Notifications, AI & Mobile Sync
-- `POST /documents/upload` (multipart) & `GET /documents` & `GET /documents/:id/download` & `GET /documents/:id/versions`
+- `POST /documents/upload` (multipart with MIME/extension validation) & `GET /documents` & `GET /documents/:id/download`
 - `GET /reports/catalog` & `GET /reports/:reportKey/export?format=xlsx|pdf`
 - `GET /notifications` & `PATCH /notifications/:id/read` & `POST /notifications/devices` (FCM registration)
-- `POST /ai/chat` (ERP data-grounded assistant), `POST /ai/ocr` (document field extraction), `GET /ai/anomalies`
-- `POST /mobile/sync` — Batch idempotent offline mutation processor (`DPR`, `PR`, `GRN`, `Reading`, `Fuel`, `Transfer`)
+- `POST /ai/chat` (ERP data-grounded assistant), `GET /ai/anomalies`
+- `POST /mobile/sync` — Batch idempotent offline mutation processor (`dpr`, `purchase_requisition`, `machinery_reading`, `machinery_fuel`, `labour_attendance`, `expense`, `material_issue`)
 - `GET /mobile/bootstrap` — Compressed master data payload for offline SQLite cache
 
 ### 2.15 Settings & Governance (`/settings`)
 - `GET / POST / PUT /settings/users`
-- `GET / PUT /settings/roles/matrix` — `12×5` Permission Matrix
+- `POST /settings/roles` & `GET / PUT /settings/roles/matrix` — Custom Role creation + `16×7` Permission Matrix (`view`, `create`, `edit`, `delete`, `approve`, `reject`, `export`)
+- `POST /projects/:id/team` — Project-level user access assignment
 - `GET / POST / PUT /settings/approval-matrix`
-- `GET /settings/audit-trail` (+ `export`)
-- `GET / PUT /settings/security` & `GET / PUT /settings/integrations`
-- `GET /settings/backups` & `POST /settings/backups/run` & `POST /settings/backups/:id/restore`
+- `GET /settings/audit-trail`
+- `GET /settings/governance` & `POST /settings/backups/run`

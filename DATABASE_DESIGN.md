@@ -127,6 +127,13 @@
 89. `ai_anomaly_alerts`: `id`, `company_id`, `project_id` (FK), `module_key`, `severity`, `title`, `description`, `entity_ref`, `status` (`open`, `acknowledged`, `resolved`), `detected_at`
 90. `mobile_sync_queue`: `id`, `user_id` (FK), `client_mutation_id` (UNIQUE), `entity_type`, `payload_json` (JSON), `status` (`processed`, `failed`), `server_entity_id`, `processed_at`
 
+### 2.11 Expansion Modules (`002_erp_expansion.sql`)
+91. `measurement_books` & 92. `mb_items`: L×B×D site measurement records & contractor linkage with approval status and soft deletes.
+93. `work_orders`: Subcontractor work orders, contract value, billed amount, progress %, and approval status.
+94. `expenses` & 95. `payment_vouchers`: Project/purchase/labour/machinery/site petty expenses (with `client_mutation_id` for offline mobile sync) and bank/cash payment/receipt/contra vouchers.
+96. `departments`, 97. `designations`, 98. `employee_punch_logs`, 99. `leave_requests`, 100. `holidays`: Full HR, attendance punch in/out (with GPS), leave approval workflow, and holiday calendar.
+- `permissions.action_key` supports all 7 actions: `view`, `create`, `edit`, `delete`, `approve`, `reject`, `export`.
+
 ---
 
 ## 3. Indexing & Transaction Rules
